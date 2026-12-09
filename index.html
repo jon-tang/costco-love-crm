@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Costco Love | Campaigns</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell"><a class="brand" href="#/"><span class="mark" aria-hidden="true">CL</span> Costco Love</a></div>
+  </header>
+  <div class="workspace shell">
+    <nav class="section-nav" aria-label="Tracker sections">
+      <a href="#/" aria-current="page">Campaigns</a>
+      <a href="#/packages">Packages</a>
+      <a href="#/payments">Payments</a>
+      <a href="#/settings">Settings</a>
+    </nav>
+    <main id="main"></main>
+  </div>
+  <template id="settings-template">
+    <div class="page-heading"><h1>Settings</h1></div>
+    <section class="panel card">
+      <h2>Appearance</h2>
+      <label class="theme-field">Theme
+        <select id="theme-select">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </section>
+  </template>
+  <template id="list-template">
+    <div class="page-heading">
+      <h1>Campaigns</h1>
+      <a class="button primary" href="#/new"><span class="plus" aria-hidden="true">+</span> New campaign</a>
+    </div>
+    <div class="toolbar">
+      <label class="search-field">Search <input id="search" type="search" placeholder="Campaign or brand"></label>
+      <label>Status <select id="filter"></select></label>
+      <details class="status-manager">
+        <summary>Manage statuses</summary>
+        <form id="status-form">
+          <label>New status <input name="name" maxlength="40" required></label>
+          <button class="button" type="submit">Add status</button>
+          <p class="feedback" role="status"></p>
+        </form>
+      </details>
+    </div>
+    <section class="panel" id="results" aria-label="Campaign list"></section>
+  </template>
+  <template id="detail-template">
+    <a class="back" href="#/">All campaigns</a>
+    <div class="page-heading"><h1></h1></div>
+    <form id="campaign-form">
+      <section class="panel card">
+        <h2>Campaign</h2>
+        <div class="fields">
+          <label>Campaign name <input name="name" maxlength="150" required></label>
+          <label>Brand <input name="brand" maxlength="150"></label>
+          <label>Status <select name="status"></select></label>
+          <label>Go live date <input name="goLive" type="date"></label>
+          <label>Contact <input name="contact" maxlength="300" placeholder="Name or email"></label>
+          <label>Costco item <input name="costcoItem" maxlength="200" placeholder="Product name or item number"></label>
+        </div>
+      </section>
+      <section class="panel card">
+        <h2>Posting instructions</h2>
+        <div class="fields">
+          <label>IG Tag / Collaborate <input name="igTag" maxlength="300" placeholder="Tag or collaborate with @handle"></label>
+          <label>TikTok <input name="tiktok" maxlength="300" placeholder="@handle"></label>
+          <label>Hashtags <input name="hashtags" maxlength="500" placeholder="#hashtag"></label>
+          <label>Campaign link <input name="campaignLink" type="url" maxlength="1000"></label>
+        </div>
+      </section>
+      <section class="panel card">
+        <h2>Campaign terms</h2>
+        <div class="fields">
+          <label>Payment <input name="fee" maxlength="300" placeholder="Amount and reimbursement terms"></label>
+          <label>Usage <input name="usage" maxlength="500" placeholder="e.g. No ad usage"></label>
+          <label class="wide">Timeline <textarea name="timeline" maxlength="2000" rows="2" placeholder="Dates or milestones from the brief"></textarea></label>
+        </div>
+      </section>
+      <section class="panel card">
+        <h2>Deliverables and notes</h2>
+        <div class="fields">
+          <label>Brief link <input name="brief" type="url" maxlength="1000"></label>
+          <label>Invoice link <input name="invoice" type="url" maxlength="1000"></label>
+          <label class="wide">Deliverables <textarea name="deliverables" maxlength="4000" rows="3"></textarea></label>
+          <label class="wide">Notes <textarea name="notes" maxlength="12000" rows="4"></textarea></label>
+        </div>
+      </section>
+      <div class="actions">
+        <button class="button primary" type="submit">Save campaign</button>
+        <a class="button" href="#/">Cancel</a>
+        <p class="feedback" role="status"></p>
+      </div>
+      <div class="save-notice" role="status"><span></span></div>
+    </form>
+  </template>
+</body>
+</html>
